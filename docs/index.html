@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Systems playground · Rishab Nagota</title>
+<meta name="description" content="Rishab Nagota's interactive backend experiments. Trace a database write, find Bloom filter collisions, crash a Kafka consumer or play Packet Rush.">
+<meta name="theme-color" content="#06111b">
+<link rel="icon" href="machine.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js" defer></script>
+</head>
+<body>
+<header>
+<a class="brand" href="https://github.com/nagotarishab"><i></i>Rishab Nagota</a>
+<nav aria-label="Contact"><a href="https://github.com/nagotarishab">GitHub ↗</a><a href="https://www.linkedin.com/in/rishab-nagota/">LinkedIn ↗</a><a href="mailto:rishabnagota@gmail.com">Email ↗</a></nav>
+</header>
+<main>
+<h1>Systems playground<span>.</span></h1>
+<section class="shell" aria-label="Interactive terminal">
+<div class="bar"><span aria-hidden="true"><b></b><b></b><b></b></span>rishab@github <span class="mint">~/systems</span><button id="clear">Clear</button></div>
+<div class="body">
+<div class="pane">
+<div id="log" role="log" aria-label="Terminal output" tabindex="0" aria-live="polite">
+<div class="cmd">whoami</div>
+<div>I’m Rishab, a software engineer in India. I build storage engines and data pipelines.</div>
+<div class="hint">Try <strong>trace</strong> to follow a write through MiniDB or <strong>help</strong> for all commands.</div>
+</div>
+<form><label for="prompt" aria-label="Command">❯</label><input id="prompt" aria-label="Enter a playground command" placeholder="Type a command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"><button type="submit" aria-label="Run command">Run ↵</button></form>
+</div>
+<div class="drawing"><img alt="Three layers of a miniature storage engine" src="machine.svg"><div id="stage" aria-hidden="true"></div></div>
+</div>
+<div class="commands" aria-label="Command shortcuts">
+<button data-cmd="help">help</button><button data-cmd="trace">trace</button><button data-cmd="projects">projects</button><button data-cmd="skills">skills</button><button data-cmd="contact">contact</button>
+</div>
+</section>
+<div class="heading"><h2>Try an experiment</h2><span>01 — 03</span></div>
+<section class="cards" aria-label="Experiments">
+<a href="lab/"><img src="bloom.svg" alt=""><div><small>01 / STORAGE</small><h3>Bloom Lab <span>↗</span></h3><p>Insert a key, watch the bits flip and find a false positive.</p></div></a>
+<a href="replay/"><img src="replay.svg" alt=""><div><small>02 / STREAMING</small><h3>Replay Lab <span>↗</span></h3><p>Crash a Kafka consumer and see which writes happen twice.</p></div></a>
+<a href="arcade/"><img src="rush.svg" alt=""><div><small>03 / ARCADE</small><h3>Packet Rush <span>↗</span></h3><p>Catch packets falling from my GitHub contribution history.</p></div></a>
+</section>
+</main>
+<footer><a href="https://github.com/nagotarishab/nagotarishab/tree/main/docs">View source ↗</a><span>Local simulation · Commands run in your browser</span></footer>
+</body></html>
