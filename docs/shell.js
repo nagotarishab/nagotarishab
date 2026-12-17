@@ -4,10 +4,57 @@ const log = document.querySelector('#log');
 const input = document.querySelector('#prompt');
 const stage = document.querySelector('#stage');
 const github = 'https://github.com/nagotarishab/';
-const commands = ['help','whoami','trace','projects','skills','contact','bloom','collision','replay','play','activity','clear'];
+const commands = ['help','whoami','trace','projects','skills','contact','bloom','collision','replay','play','activity','clear','pspsps','pet','tuna','yarn'];
 const routes = {bloom:'lab/', collision:'lab/#collision', replay:'replay/', play:'arcade/'};
 const previous = [];
 let cursor = 0, session = 0;
+const cat = document.querySelector('#cat');
+const summon = document.querySelector('#summon');
+const sprite = document.querySelector('#cat-sprite');
+const meow = document.querySelector('#meow');
+const hearts = document.querySelector('#hearts');
+const reactions = {
+  pet:['Prrrr. That fixed the latency.', 'One more scratch behind the ears?', 'I just made you a biscuit.'],
+  tuna:['Tuna received. Can you resend it?', 'No duplicates found. Send more.', 'I was told this was an endless stream.'],
+  yarn:['I caught a thread! Was it important?', 'I may have tangled the event loop.', 'Race condition? I won.']
+};
+const counts = {pet:0, tuna:0, yarn:0};
+function showCat(show) {
+  cat.hidden = !show;
+  log.hidden = show;
+  summon.setAttribute('aria-expanded',String(show));
+  if(!show && location.hash==='#cache') history.replaceState(null,'',location.pathname+location.search);
+}
+function greet(action) {
+  let line = cat.classList.contains('king') ? 'I have root access now. Where’s the tuna?' : 'I guard the server. Try all three buttons.';
+  showCat(true);
+  if (Object.hasOwn(counts,action)) {
+    const choices = reactions[action];
+    line = choices[counts[action]++ % choices.length];
+    const level = Object.values(counts).filter(Boolean).length;
+    hearts.textContent = '♥'.repeat(level)+'♡'.repeat(3-level);
+    cat.querySelector('#cat-actions [data-paw="'+action+'"]').classList.add('done');
+    const won = level===3 && !cat.classList.contains('king');
+    if(won) {
+      cat.classList.add('king');
+      line = 'Three hearts! You’re my favorite human. Try sudo.';
+    }
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      sprite.animate([{transform:'translateY(0)'},{transform:'translateY(-6px) rotate(-5deg)'},{transform:'translateY(0)'}],{duration:340});
+      const treat = document.createElement('span');
+      treat.textContent = won ? '✨' : {pet:'🧡', tuna:'🐟', yarn:'🧶'}[action];
+      treat.setAttribute('aria-hidden','true');
+      sprite.append(treat);
+      treat.animate([{transform:'translate(0,10px)',opacity:1},{transform:'translate(8px,-20px)',opacity:0}],{duration:850}).onfinish=()=>treat.remove();
+    }
+  }
+  meow.textContent = line;
+}
+cat.querySelectorAll('[data-paw]').forEach(b=>b.onclick=()=>greet(b.dataset.paw));
+document.querySelector('#cat-close').onclick=()=>{showCat(false);input.focus()};
+document.addEventListener('keydown',e=>{
+  if (e.key==='Escape'&&!cat.hidden) {showCat(false);input.focus()}
+});
 function print(text, cls='', href='') {
   const row = document.createElement('div');
   row.className = cls;
@@ -22,6 +69,7 @@ function print(text, cls='', href='') {
   log.scrollTop = log.scrollHeight;
 }
 function reset() {
+  showCat(false);
   log.replaceChildren();
   stage.textContent='';
   input.value='';
@@ -51,6 +99,11 @@ async function run(value) {
   stage.textContent='';
   const n = ++session;
   if (cmd==='clear') {reset();return}
+  if (['pspsps','cat','cache','pet','tuna','yarn'].includes(cmd)) {
+    greet(cmd);
+    return;
+  }
+  showCat(false);
   print(cmd,'cmd');
   if(Object.hasOwn(routes,cmd)){ location.assign(routes[cmd]); return }
   switch(cmd){
@@ -75,7 +128,11 @@ async function run(value) {
         print('Play the calendar in Packet Rush','','arcade/');
       }catch{if(n===session)print('View the contribution graph on GitHub','',github)}
       break;
-    case 'sudo':print('Nice try. You already have the keys to the arcade.');break;
+    case 'sudo':
+      print(cat.classList.contains('king') ?
+        'Purrmission granted. You can now open the fridge.\n/fridge contains 47 cans of tuna and one suspiciously warm laptop.' :
+        'Permission denied. The administrator is asleep. Try pspsps.', 'phase');
+      break;
     default: print('Unknown command. Try help or press Tab to complete a command.','hint');
   }
 }
@@ -94,3 +151,5 @@ input.addEventListener('keydown',e=>{
   }
 });
 if(location.hash==='#trace')run('trace');
+if(location.hash==='#cache')run('pspsps');
+window.addEventListener('hashchange',()=>{if(location.hash==='#cache')run('pspsps');else showCat(false)});

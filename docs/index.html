@@ -7,8 +7,8 @@
 <meta name="description" content="Rishab Nagota's interactive backend experiments. Trace a database write, find Bloom filter collisions, crash a Kafka consumer or play Packet Rush.">
 <meta name="theme-color" content="#06111b">
 <link rel="icon" href="machine.svg" type="image/svg+xml">
-<link rel="stylesheet" href="shell.css">
-<script src="shell.js" defer></script>
+<link rel="stylesheet" href="shell.css?v=cache">
+<script src="shell.js?v=cache" defer></script>
 </head>
 <body>
 <header>
@@ -26,15 +26,34 @@
 <div>I’m Rishab, a software engineer in India. I build storage engines and data pipelines.</div>
 <div class="hint">Try <strong>trace</strong> to follow a write through MiniDB or <strong>help</strong> for all commands.</div>
 </div>
+<section id="cat" hidden aria-label="Cache the server cat">
+<button id="cat-close" aria-label="Back to terminal" title="Back to terminal">×</button>
+<div class="cat-info">
+<button id="cat-sprite" data-paw="pet" aria-label="Pet Cache">
+<img src="cache.svg" alt="">
+<svg viewBox="0 0 20 12" width="34" aria-hidden="true"><path fill="#ffcc55" d="M0 2h2v2h2v2h2V4h2V2h1V0h2v2h1v2h2v2h2V4h2V2h2v4h-1v4H1V6H0Z"/><path fill="#fd793d" d="M1 10h18v2H1z"/><path fill="#0a847e" d="M9 5h2v3H9z"/></svg>
+</button>
+<div class="speech" role="status" aria-live="polite" aria-atomic="true">
+<div><b>Cache</b> <span id="hearts" aria-hidden="true">♡♡♡</span></div>
+<div id="meow"></div>
+</div>
+</div>
+<div id="cat-actions">
+<button data-paw="pet">Pet</button>
+<button data-paw="tuna">Tuna</button>
+<button data-paw="yarn">Yarn</button>
+</div>
+</section>
 <form><label for="prompt" aria-label="Command">❯</label><input id="prompt" aria-label="Enter a playground command" placeholder="Type a command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"><button type="submit" aria-label="Run command">Run ↵</button></form>
 </div>
 <div class="drawing"><img alt="Three layers of a miniature storage engine" src="machine.svg"><div id="stage" aria-hidden="true"></div></div>
 </div>
 <div class="commands" aria-label="Command shortcuts">
 <button data-cmd="help">help</button><button data-cmd="trace">trace</button><button data-cmd="projects">projects</button><button data-cmd="skills">skills</button><button data-cmd="contact">contact</button>
+<button id="summon" data-cmd="pspsps" aria-controls="cat" aria-expanded="false"><img src="cache.svg" alt="">pspsps</button>
 </div>
 </section>
-<div class="heading"><h2>Try an experiment</h2><span>01 — 03</span></div>
+<div class="heading"><h2>Try an experiment</h2><span>2 LABS + 1 GAME</span></div>
 <section class="cards" aria-label="Experiments">
 <a href="lab/"><img src="bloom.svg" alt=""><div><small>01 / STORAGE</small><h3>Bloom Lab <span>↗</span></h3><p>Insert a key, watch the bits flip and find a false positive.</p></div></a>
 <a href="replay/"><img src="replay.svg" alt=""><div><small>02 / STREAMING</small><h3>Replay Lab <span>↗</span></h3><p>Crash a Kafka consumer and see which writes happen twice.</p></div></a>

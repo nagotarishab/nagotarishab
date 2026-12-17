@@ -1,4 +1,4 @@
-<a id="top" href="https://nagotarishab.github.io/nagotarishab/"><img src="./assets/terminal.svg" width="100%" alt="Rishab Nagota · Software engineer in India · Databases, backend and streaming · Open my interactive terminal"></a>
+<a id="top" href="https://nagotarishab.github.io/nagotarishab/"><img src="./assets/terminal.svg" width="100%" alt="Rishab Nagota · Software engineer in India · Databases, backend and streaming · Cache the orange cat · Open my interactive terminal"></a>
 
 <p align="center">
   <a href="https://nagotarishab.github.io/nagotarishab/"><img width="133" src="./assets/run.svg" alt="Open terminal"></a>&nbsp;
@@ -8,13 +8,28 @@
 
 I’m **Rishab**. I build storage engines and data pipelines. I like following a write from [a call to `Put()`](https://github.com/nagotarishab/Mini-DB/blob/da8b0f1485079f60c6e2afdac36994840cdc0d40/src/db_impl.cc#L30-L40) to [a sorted file on disk](https://github.com/nagotarishab/Mini-DB/blob/da8b0f1485079f60c6e2afdac36994840cdc0d40/src/db_impl.cc#L187-L211).
 
+<details>
+<summary>🐾 <strong>Why is there a cat on the server?</strong></summary>
+
+Meet **Cache**, my on-call engineer. Here’s his latest incident report.
+
+```text
+02:13  Mouse detected.
+02:14  Mouse disconnected.
+02:15  Ticket closed. Back to sleep.
+```
+
+[Wake Cache with `pspsps`](https://nagotarishab.github.io/nagotarishab/#cache) and see if you can earn all three hearts.
+
+</details>
+
 ### `~/playground`
 
 Try an experiment below, or type `trace` in [my terminal](https://nagotarishab.github.io/nagotarishab/) to follow a write through MiniDB.
 
 <p align="center">
-  <a href="https://nagotarishab.github.io/nagotarishab/lab/"><img src="./assets/bloom-card.svg" width="49%" alt="Bloom Lab — find a false positive"></a>
-  <a href="https://nagotarishab.github.io/nagotarishab/replay/"><img src="./assets/replay-card.svg" width="49%" alt="Replay Lab — crash a Kafka consumer"></a>
+  <a href="https://nagotarishab.github.io/nagotarishab/lab/"><img src="./assets/bloom-card.svg" width="49%" alt="Find a false positive in Bloom Lab"></a>
+  <a href="https://nagotarishab.github.io/nagotarishab/replay/"><img src="./assets/replay-card.svg" width="49%" alt="Crash a Kafka consumer in Replay Lab"></a>
 </p>
 
 <details>

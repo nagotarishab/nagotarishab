@@ -295,7 +295,7 @@ function test(key, inserted = false) {
   }
   probes.forEach((el, n) => {
     const i = at[n];
-    el.textContent = i === undefined ? '—' : fmt(i);
+    el.textContent = i === undefined ? '·' : fmt(i);
     el.dataset.val = i === undefined ? '' : memory[i];
     if (i !== undefined) make('small', el, '').textContent = memory[i] ? 'On' : 'Off';
   });

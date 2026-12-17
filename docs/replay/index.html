@@ -155,12 +155,12 @@ Rishab Nagota</a>
 <div class="actions">
 <div role="status" aria-atomic="true">
 <h2 id="title">Four rows saved. One commit left.</h2>
-<p id="hint">PostgreSQL has saved events A–D. Kafka still expects the consumer to start at offset 40.</p>
+<p id="hint">PostgreSQL has saved events A through D. Kafka still expects the consumer to start at offset 40.</p>
 </div>
 <div class="buttons"><button class="primary" id="next" type="button">Crash consumer</button><button id="normal" type="button">Commit offset</button></div>
 </div>
 </section>
-<div class="heading"><h2>Compare the tables</h2><div class="legend" id="legend">A–D are the same four event IDs</div></div>
+<div class="heading"><h2>Compare the tables</h2><div class="legend" id="legend">Both tables use event IDs A through D</div></div>
 <div class="compare" aria-label="Rows stored by each strategy">
 <section class="panel" id="control">
 <div class="label">Plain insert</div>
@@ -181,7 +181,7 @@ Rishab Nagota</a>
 <details>
 <summary>How does the real consumer handle a replay?</summary>
 <div class="explanation">
-<p>This demo follows one partition of <code>logs-topic</code>. The four records have offsets 40–43. The committed offset tells the consumer group where to resume, so a successful run saves 44.</p>
+<p>This demo follows one partition of <code>logs-topic</code>. The four records have offsets 40 through 43. The committed offset tells the consumer group where to resume, so a successful run saves 44.</p>
 <p>The worker <a href="https://github.com/nagotarishab/Log-Monitoring-System/blob/4ed7e40661d56e69530caf1b50e5f47100a6c413/consumer/src/main/java/com/logmonitor/consumer/LogConsumerApp.java#L161-L173">commits its database batch before it commits the Kafka offset</a>. If it crashes in between, a replacement can read the same records. This is at-least-once delivery.</p>
 <p>The <a href="https://github.com/nagotarishab/Log-Monitoring-System/blob/4ed7e40661d56e69530caf1b50e5f47100a6c413/init.sql">table’s primary key</a> makes each event ID unique. On a replay, <a href="https://github.com/nagotarishab/Log-Monitoring-System/blob/4ed7e40661d56e69530caf1b50e5f47100a6c413/consumer/src/main/java/com/logmonitor/consumer/LogConsumerApp.java#L120-L124">the conflict clause</a> skips those IDs so the transaction can finish. The table stays the same even though the consumer processed the records twice.</p>
 </div>
@@ -224,14 +224,14 @@ const stages = {
     status:'Paused between commits', worker:'Paused',
     icon:'M30 26v14M40 26v14',
     title:'Four rows saved. One commit left.',
-    hint:'PostgreSQL has saved events A–D. Kafka still expects the consumer to start at offset 40.',
+    hint:'PostgreSQL has saved events A through D. Kafka still expects the consumer to start at offset 40.',
     action:'Crash consumer', next:'crashed'
   },
   crashed: {
     status:'Consumer offline', worker:'Crashed',
     icon:'M29 27l12 12M41 27 29 39',
     title:'The database remembers. Kafka still says 40.',
-    hint:'The crash interrupted the offset commit. Restart the consumer to read events A–D again.',
+    hint:'The crash interrupted the offset commit. Restart the consumer to read events A through D again.',
     action:'Restart & replay', next:'replayed'
   },
   replayed: {
@@ -284,7 +284,7 @@ function render() {
   drawRows('safeRows', safe);
   el('legend').textContent = replay ?
     (plain.error ? '× Rolled back   ·   ↷ Skipped' : 'Amber = duplicate   ·   ↷ Skipped') :
-    'A–D are the same four event IDs';
+    'Both tables use event IDs A through D';
   el('plainText').textContent = replay ?
     (plain.error ? 'Duplicate key error. PostgreSQL rolled back the replay. This consumer is stuck at offset ' + plain.offset + '.' :
     'Four extra rows. The database accepted each ID a second time. Try adding a primary key below.') :
