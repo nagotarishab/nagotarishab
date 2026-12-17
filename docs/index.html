@@ -7,8 +7,8 @@
 <meta name="description" content="Rishab Nagota's interactive backend experiments. Trace a database write, find Bloom filter collisions, crash a Kafka consumer or play Packet Rush.">
 <meta name="theme-color" content="#06111b">
 <link rel="icon" href="machine.svg" type="image/svg+xml">
-<link rel="stylesheet" href="shell.css?v=cache">
-<script src="shell.js?v=cache" defer></script>
+<link rel="stylesheet" href="shell.css?v=window-seat">
+<script src="shell.js?v=window-seat" defer></script>
 </head>
 <body>
 <header>
@@ -42,6 +42,7 @@
 <button data-paw="pet">Pet</button>
 <button data-paw="tuna">Tuna</button>
 <button data-paw="yarn">Yarn</button>
+<button id="keepsake" hidden>Gift</button>
 </div>
 </section>
 <form><label for="prompt" aria-label="Command">❯</label><input id="prompt" aria-label="Enter a playground command" placeholder="Type a command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"><button type="submit" aria-label="Run command">Run ↵</button></form>
@@ -53,6 +54,24 @@
 <button id="summon" data-cmd="pspsps" aria-controls="cat" aria-expanded="false"><img src="cache.svg" alt="">pspsps</button>
 </div>
 </section>
+<aside id="pet-board" aria-label="Community pets" hidden>
+  <a href="https://github.com/nagotarishab/nagotarishab/issues/1"><img height="30" src="https://raw.githubusercontent.com/nagotarishab/nagotarishab/cache-counter/pets.svg" alt="Global pet count on GitHub"></a>
+  <span>To add a pet, <a href="https://github.com/nagotarishab/nagotarishab/issues/1">comment <strong>pet</strong> on GitHub ↗</a>. Comments are public.</span>
+</aside>
+<dialog id="gift" aria-labelledby="gift-title">
+  <button id="gift-close" aria-label="Close gift" autofocus>×</button>
+  <img src="window-seat.svg" alt="Cache settles next to a hot mug and a computer by a moonlit window.">
+  <div class="letter">
+    <small>♥ ♥ ♥ &nbsp; A NOTE FROM CACHE</small>
+    <h2 id="gift-title">I saved you a seat.</h2>
+    <p>You gave me a little of your day. Here’s a quiet corner of mine. Stay as long as you like. I’ll keep the laptop warm.</p>
+    <p class="hint">Take the view with you as a wallpaper.</p>
+    <div class="downloads">
+      <a href="cache-desktop.png" download="Cache-window-seat-desktop.png">Desktop ↓</a>
+      <a href="cache-phone.png" download="Cache-window-seat-phone.png">Phone ↓</a>
+    </div>
+  </div>
+</dialog>
 <div class="heading"><h2>Try an experiment</h2><span>2 LABS + 1 GAME</span></div>
 <section class="cards" aria-label="Experiments">
 <a href="lab/"><img src="bloom.svg" alt=""><div><small>01 / STORAGE</small><h3>Bloom Lab <span>↗</span></h3><p>Insert a key, watch the bits flip and find a false positive.</p></div></a>

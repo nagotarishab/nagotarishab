@@ -81,6 +81,25 @@ footer{margin-top:36px;padding:22px 0 32px;border-top:1px solid var(--line);gap:
 #cat-actions{display:flex;gap:8px}
 #cat-actions button{flex:1;color:#ffdaaa;padding:4px 0;background:#2d2725;border:1px solid #765338;border-radius:6px;font-size:14px;min-height:34px}
 #cat-actions .done{color:var(--mint);border-color:#287568;background:#10362f}
+#cat-actions #keepsake{background:#ffb975;color:#10182d;font-weight:bold}
+#pet-board:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:13px 0 0;color:var(--grey);font-size:14px}
+#pet-board img{display:block}
+#pet-board span a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+#gift{padding:0;width:min(92vw,590px);border-radius:18px;border:1px solid #665376;background:#14182e;color:var(--ink);overflow:auto;box-shadow:0 28px 90px #040b17aa}
+#gift::backdrop{background:#040714cf;backdrop-filter:blur(5px)}
+#gift img{width:100%;display:block;aspect-ratio:16/9}
+#gift-close{position:absolute;top:10px;right:10px;border-radius:50%;width:36px;height:36px;background:#0c1129dd;color:white;font:24px/1 system-ui}
+.letter{padding:clamp(16px,4vw,26px)}
+.letter small{color:#ffabac;font-size:13px}
+.letter h2{font-size:clamp(26px,5vw,35px);margin:9px 0}
+.letter p{margin:12px 0}
+.downloads{display:flex;gap:10px}
+.downloads a{flex:1;border-radius:8px;background:#ffd199;color:#161b31;padding:11px 3px;text-align:center;font:500 14px var(--mono)}
+.downloads a:hover{background:#fff2ce}
+@media(prefers-reduced-motion:no-preference){
+  #gift[open]{animation:unwrap .45s ease-out}
+  @keyframes unwrap{from{opacity:0;transform:translateY(12px) scale(.96)}}
+}
 #cat-actions button:hover,#cat-close:hover{color:white;border-color:var(--mint)}
 @media(max-width:700px){
   #cat{height:178px;padding:6px 10px}

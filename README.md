@@ -8,8 +8,39 @@
 
 I’m **Rishab**. I build storage engines and data pipelines. I like following a write from [a call to `Put()`](https://github.com/nagotarishab/Mini-DB/blob/da8b0f1485079f60c6e2afdac36994840cdc0d40/src/db_impl.cc#L30-L40) to [a sorted file on disk](https://github.com/nagotarishab/Mini-DB/blob/da8b0f1485079f60c6e2afdac36994840cdc0d40/src/db_impl.cc#L187-L211).
 
+### `~/cache`
+
+<a href="https://github.com/nagotarishab/nagotarishab/issues/1"><img src="https://raw.githubusercontent.com/nagotarishab/nagotarishab/cache-counter/pets.svg" height="30" alt="Global pets for Cache"></a>
+
 <details>
-<summary>🐾 <strong>Why is there a cat on the server?</strong></summary>
+<summary>🐾 <strong>Pet Cache</strong> · Fill three hearts for a surprise</summary>
+
+<img src="./assets/cache-1.svg" width="420" alt="Prrrr. You found my spot. One of three hearts.">
+
+<details>
+<summary>🐟 <strong>Share your tuna</strong></summary>
+
+<img src="./assets/cache-2.svg" width="420" alt="Tuna! I was saving room. Two of three hearts.">
+
+<details>
+<summary>🧶 <strong>Roll him a ball of yarn</strong></summary>
+
+<img src="./assets/cache-3.svg" width="420" alt="All three hearts! I saved you a seat.">
+
+<img src="./docs/window-seat.svg" width="100%" alt="Cache keeps a spot for you by the window, with a cup of something warm and a moonlit skyline.">
+
+> You gave me a little of your day. Here’s a quiet corner of mine. Stay as long as you like. I’ll keep the laptop warm. 🐾
+
+**Keep the view** · [Desktop wallpaper](https://github.com/nagotarishab/nagotarishab/raw/refs/heads/main/docs/cache-desktop.png) · [Phone wallpaper](https://github.com/nagotarishab/nagotarishab/raw/refs/heads/main/docs/cache-phone.png)
+
+</details>
+</details>
+</details>
+
+To add a pet to the global count, [leave a public comment with just `pet` or 🐾](https://github.com/nagotarishab/nagotarishab/issues/1). Playing here posts nothing. Only comments count.
+
+<details>
+<summary><strong>Why is there a cat on the server?</strong></summary>
 
 Meet **Cache**, my on-call engineer. Here’s his latest incident report.
 
@@ -19,7 +50,7 @@ Meet **Cache**, my on-call engineer. Here’s his latest incident report.
 02:15  Ticket closed. Back to sleep.
 ```
 
-[Wake Cache with `pspsps`](https://nagotarishab.github.io/nagotarishab/#cache) and see if you can earn all three hearts.
+[Call Cache into the terminal with `pspsps`](https://nagotarishab.github.io/nagotarishab/#cache).
 
 </details>
 

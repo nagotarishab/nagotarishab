@@ -19,25 +19,43 @@ const reactions = {
   yarn:['I caught a thread! Was it important?', 'I may have tangled the event loop.', 'Race condition? I won.']
 };
 const counts = {pet:0, tuna:0, yarn:0};
+const gift = document.querySelector('#gift');
+const keepsake = document.querySelector('#keepsake');
+const board = document.querySelector('#pet-board');
+const savedGift = 'cache.windowSeat.v1';
+function crown() {
+  cat.classList.add('king');
+  keepsake.hidden=false;
+  hearts.textContent='♥♥♥';
+  cat.querySelectorAll('#cat-actions [data-paw]').forEach(b=>b.classList.add('done'));
+}
+try {
+  if(localStorage.getItem(savedGift)==='earned') crown();
+} catch { /* The gift also works without storage. */ }
+keepsake.onclick=()=>gift.showModal();
+document.querySelector('#gift-close').onclick=()=>gift.close();
 function showCat(show) {
+  board.hidden = !show;
   cat.hidden = !show;
   log.hidden = show;
   summon.setAttribute('aria-expanded',String(show));
   if(!show && location.hash==='#cache') history.replaceState(null,'',location.pathname+location.search);
 }
 function greet(action) {
-  let line = cat.classList.contains('king') ? 'I have root access now. Where’s the tuna?' : 'I guard the server. Try all three buttons.';
+  let line = cat.classList.contains('king') ? 'Your gift is still here. Try sudo, too.' : 'I guard the server. Try all three buttons.';
   showCat(true);
   if (Object.hasOwn(counts,action)) {
     const choices = reactions[action];
     line = choices[counts[action]++ % choices.length];
-    const level = Object.values(counts).filter(Boolean).length;
+    const level = cat.classList.contains('king') ? 3 : Object.values(counts).filter(Boolean).length;
     hearts.textContent = '♥'.repeat(level)+'♡'.repeat(3-level);
     cat.querySelector('#cat-actions [data-paw="'+action+'"]').classList.add('done');
     const won = level===3 && !cat.classList.contains('king');
     if(won) {
-      cat.classList.add('king');
-      line = 'Three hearts! You’re my favorite human. Try sudo.';
+      crown();
+      try { localStorage.setItem(savedGift,'earned'); } catch { /* Session only. */ }
+      line = 'Three hearts! Open your gift or try sudo.';
+      gift.showModal();
     }
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       sprite.animate([{transform:'translateY(0)'},{transform:'translateY(-6px) rotate(-5deg)'},{transform:'translateY(0)'}],{duration:340});
@@ -53,7 +71,7 @@ function greet(action) {
 cat.querySelectorAll('[data-paw]').forEach(b=>b.onclick=()=>greet(b.dataset.paw));
 document.querySelector('#cat-close').onclick=()=>{showCat(false);input.focus()};
 document.addEventListener('keydown',e=>{
-  if (e.key==='Escape'&&!cat.hidden) {showCat(false);input.focus()}
+  if (e.key==='Escape'&&!gift.open&&!cat.hidden) {showCat(false);input.focus()}
 });
 function print(text, cls='', href='') {
   const row = document.createElement('div');
