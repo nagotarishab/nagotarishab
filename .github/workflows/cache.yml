@@ -1,0 +1,33 @@
+name: Count Cache's pets
+on:
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  issues: read
+  contents: write
+
+concurrency:
+  group: cache-pet-count
+  cancel-in-progress: false
+
+jobs:
+  count:
+    if: >-
+      github.repository == 'nagotarishab/nagotarishab' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.number == 1 && !github.event.issue.pull_request))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Recount valid comments and update the isolated badge branch
+        run: python3 .github/pets.py
+        env:
+          GH_TOKEN: ${{ github.token }}
